@@ -12,7 +12,8 @@ export default defineConfig({
       // Installs updates without reloading, so an open form keeps its contents.
       registerType: 'autoUpdate',
       injectRegister: 'script-defer',
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'] },
+      // Without skipWaiting, reloading never shows a new version: it waits until every open copy closes.
+      workbox: { skipWaiting: true, globPatterns: ['**/*.{js,css,html,svg,png,woff2}'] },
       manifest: {
         name: 'Eat Right',
         short_name: 'Eat Right',
