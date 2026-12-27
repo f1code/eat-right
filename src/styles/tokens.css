@@ -1,0 +1,19 @@
+:root {
+  --page: #F3F4EF;
+  --surface: #FFFFFF;
+  --text: #16211C;
+  --text-2: #55615A;
+  --divider: #E1E4DD;
+  --border: #C9CEC6;
+  --input-border: #8A948D;
+  --accent: #0F6B5C;
+  --accent-hover: #0B5246;
+  --accent-tint: #E3F1EC;
+  --points: #9A430B;
+  --points-tint: #F8E8DB;
+  --display: 'Space Grotesk', system-ui, sans-serif;
+  --body: Inter, system-ui, sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --tabbar: calc(64px + var(--safe-bottom));
+}
