@@ -20,3 +20,4 @@ Choices made during the build that `docs/specs/mvp-handoff.md` doesn't cover. On
 - Fonts include the Latin subset only; other scripts use the system font.
 - Ingredient suggestions use a native `<datalist>`.
 - Browser tests use the installed Chrome, which avoids a browser download.
+- Icon: the owner chose a bowl with three points above it, one orange (`#E08A4A`, used only in the icon) for a planned treat.
