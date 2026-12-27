@@ -28,6 +28,8 @@ npm run test:e2e   # build, then browser tests; needs Google Chrome installed
 
 `npm run build` writes static files to `dist/`. Any static host works, at any path. Phones install the app and run it offline only over HTTPS. Then: Chrome on Android, "Install app"; Safari on iPhone, Share, "Add to Home Screen".
 
+A push to `main` tests, builds and publishes the app to GitHub Pages at https://eatright.f1code.com (`.github/workflows/pages.yml`). Phones store data per address: export a backup before changing the domain.
+
 ## Backup
 
 The browser on the device holds the only copy of the data. Settings, "Export backup" downloads all of it as one JSON file. "Import backup" checks a file, asks, then replaces everything on the device with it. Today shows a note when 20 or more meals exist and 30 days have passed without an export.
