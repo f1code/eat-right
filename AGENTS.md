@@ -13,5 +13,5 @@ The handoff explains the reasons for each of these.
 - Local only: no backend, accounts, sync or analytics, and no requests to other origins at runtime.
 - No calories, grams or macros anywhere. Logging stays one tap on a four-level scale.
 - Neutral tone: no red, no guilt wording, and nothing that rewards eating less.
-- Work only inside this folder. Commit locally; don't push, add remotes or deploy.
+- Work only inside this folder.
 - Record choices the spec doesn't cover in `docs/decisions.md`.
