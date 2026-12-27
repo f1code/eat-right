@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { starterRecipes } from '../data/starterRecipes';
 import { cookPrompt, ratePrompt, recipePrompt } from './prompts';
@@ -66,6 +67,16 @@ it('starter recipes follow section 10', () => {
 });
 
 describe('prompts', () => {
+  const spec = readFileSync('docs/specs/mvp-handoff.md', 'utf8');
+  const specPrompt = (title: string) => spec.split(`### ${title}`)[1]!.split('```')[1]!.trim();
+
+  it('rate and cook: whole text equals the spec', () => {
+    expect(ratePrompt('dinner', 'Pizza night')).toBe(
+      specPrompt('Prompt 1').replace('{Slot}{, "name" if one was typed}', 'Dinner, "Pizza night"'));
+    expect(cookPrompt(['eggs', 'rice'], 'on-plan', 5)).toBe(specPrompt('Prompt 2')
+      .replace('{in-stock ingredients, comma-separated}', 'eggs, rice').replace('{mode line}', 'I want an on-plan meal (level 0).'));
+  });
+
   it('rate: with and without a name', () => {
     expect(ratePrompt('dinner', 'Pizza night')).toContain(`\n\nThe meal: Dinner, "Pizza night". I'll attach a photo or describe it below. If I haven't`);
     expect(ratePrompt('snack', '')).toContain(`The meal: Snack. I'll attach`);

@@ -27,6 +27,15 @@ it('asks for persistent storage after the first entry only', async () => {
   expect(persist).toHaveBeenCalledTimes(1);
 });
 
+it('asks for persistent storage after a restore', async () => {
+  const backup = await createBackup(new Date());
+  const persist = vi.fn().mockResolvedValue(true);
+  vi.stubGlobal('navigator', { storage: { persist } });
+  await restoreBackup(backup);
+  vi.unstubAllGlobals();
+  expect(persist).toHaveBeenCalledTimes(1);
+});
+
 it('keeps one hold per day', async () => {
   await saveHold({ date: THU, points: 3, label: 'a' });
   await saveHold({ date: THU, points: 5, label: 'b' });

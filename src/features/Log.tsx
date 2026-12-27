@@ -38,7 +38,8 @@ function LogForm({ id, initial, today }: { id?: string; initial: Omit<Entry, 'id
   const [slot, setSlot] = useState(initial.slot);
   const [level, setLevel] = useState(initial.level);
   const [name, setName] = useState(initial.name);
-  const { date } = initial;
+  // Fixed when the form opens: a meal logged across midnight belongs to the day it started.
+  const [date] = useState(initial.date);
   const week = useWeek(date, today);
   const recent = useLiveQuery(async () => recentMeals(await db.entries.toArray(), today), [today]);
   const goBack = useGoBack();

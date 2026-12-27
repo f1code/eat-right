@@ -38,6 +38,7 @@ export function useRecipes() {
 export function useGoBack(fallback = '/') {
   const navigate = useNavigate();
   const { key } = useLocation();
-  // 'default' marks a page opened directly: there is no screen of ours behind it.
-  return () => void (key === 'default' ? navigate(fallback, { replace: true }) : navigate(-1));
+  // Either marks the first page of this visit: there is no screen of ours behind it.
+  const first = key === 'default' || window.history.state?.idx === 0;
+  return () => void (first ? navigate(fallback, { replace: true }) : navigate(-1));
 }

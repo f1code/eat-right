@@ -71,7 +71,7 @@ export function Today() {
       <PointsCard week={week} />
       <section className="section today-list">
         <h2>Today</h2>
-        <DayList date={today} today={today} entries={week.entries.filter((e) => e.date === today)} />
+        <DayList date={today} entries={week.entries.filter((e) => e.date === today)} />
       </section>
       <div className="actions">
         <Link to="/log" className="btn primary">Log a meal</Link>

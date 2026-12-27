@@ -9,7 +9,7 @@ Choices made during the build that `docs/specs/mvp-handoff.md` doesn't cover. On
 - Past weeks without a stored budget use the current default, as specified; the app stores a week's budget the first time it opens in that week.
 - Dismissing the backup note hides it for 30 days (setting `backupNoteDismissedAt`): it should return while the risk remains.
 - The first-run card shows until dismissed and gives the actual budget.
-- Meal date is not editable; Log shows the date when it isn't today.
+- Meal date is not editable. Log fixes it when the form opens, so a meal logged across midnight keeps its day, and shows it when it isn't today.
 - Saving a new recipe opens it, since Cook only lists recipes that match the kitchen.
 - Recipe form drops oil, salt, pepper and water, and says so.
 - Restore checks every row, not just the envelope: one bad row could stop a screen from loading.

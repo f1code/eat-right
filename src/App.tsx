@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router';
 import { ensureWeek } from './db/repo';
 import { Cook } from './features/Cook';
@@ -12,19 +12,39 @@ import { Week } from './features/Week';
 import { FeedbackProvider } from './ui/Feedback';
 import { useToday } from './ui/hooks';
 
-function useScrollToTop() {
-  const { pathname } = useLocation();
+const scrollPositions = new Map<string, number>();
+const MAX_FRAMES = 60;
+
+function useScrollPosition() {
+  const { key, pathname } = useLocation();
   const type = useNavigationType();
-  useEffect(() => {
-    // The browser restores the position itself when going back.
-    if (type !== 'POP') window.scrollTo(0, 0);
-  }, [pathname, type]);
+  const lastPath = useRef('');
+  useLayoutEffect(() => {
+    // Pages opened by URL all have the key 'default', so the path is part of the id.
+    const id = key + pathname;
+    const target = type === 'POP' ? scrollPositions.get(id) ?? 0 : pathname === lastPath.current ? window.scrollY : 0;
+    lastPath.current = pathname;
+    let frame = 0;
+    let left = MAX_FRAMES;
+    // Going back, the page is too short to scroll until its data has loaded.
+    const restore = () => {
+      window.scrollTo(0, target);
+      if (window.scrollY < target - 1 && left-- > 0) frame = requestAnimationFrame(restore);
+    };
+    restore();
+    const remember = () => scrollPositions.set(id, window.scrollY);
+    window.addEventListener('scroll', remember);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', remember);
+    };
+  }, [key, pathname, type]);
 }
 
 export function App() {
   const today = useToday();
   useEffect(() => void ensureWeek(today), [today]);
-  useScrollToTop();
+  useScrollPosition();
   return (
     <FeedbackProvider>
       <Routes>

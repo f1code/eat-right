@@ -2,7 +2,7 @@ import { isISODate } from '../domain/dates';
 import { MAX_BUDGET, MAX_HOLD, MIN_BUDGET } from '../domain/points';
 import { SLOTS } from '../domain/types';
 import { db, SCHEMA_VERSION } from './db';
-import { setSetting } from './repo';
+import { requestPersistence, setSetting } from './repo';
 
 type Row = Record<string, unknown>;
 export interface Backup { app: 'eat-right'; schemaVersion: number; exportedAt: string; data: Record<string, Row[]> }
@@ -63,8 +63,10 @@ export const eraseAll = () =>
   });
 
 /** One transaction: if any row is refused, the existing data stays. */
-export const restoreBackup = (backup: Backup) =>
-  db.transaction('rw', db.tables, async () => {
+export async function restoreBackup(backup: Backup) {
+  await db.transaction('rw', db.tables, async () => {
     await eraseAll();
     for (const table of db.tables) await table.bulkAdd(backup.data[table.name]!);
   });
+  requestPersistence();
+}

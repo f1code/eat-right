@@ -3,12 +3,9 @@ import { capitalise, SLOTS, type Entry } from '../domain/types';
 import { entryName } from '../domain/week';
 import { LevelBadge } from '../ui/parts';
 
-export function logLink(date: string, today: string, slot?: string) {
-  const query = new URLSearchParams({ ...(date !== today && { date }), ...(slot && { slot }) }).toString();
-  return query ? `/log?${query}` : '/log';
-}
+export const logLink = (date: string, slot?: string) => `/log?${new URLSearchParams({ date, ...(slot && { slot }) })}`;
 
-export function DayList({ date, today, entries }: { date: string; today: string; entries: Entry[] }) {
+export function DayList({ date, entries }: { date: string; entries: Entry[] }) {
   const open = SLOTS.filter((slot) => slot !== 'snack' && !entries.some((e) => e.slot === slot));
   if (!entries.length && !open.length) return null;
   return (
@@ -22,7 +19,7 @@ export function DayList({ date, today, entries }: { date: string; today: string;
       {open.map((slot) => (
         <div key={slot} className="row meal">
           <span className="row-text"><span className="tiny">{capitalise(slot)}</span><span className="row-name empty">Not logged yet</span></span>
-          <Link to={logLink(date, today, slot)} className="link" aria-label={`Log it: ${slot}`}>Log it</Link>
+          <Link to={logLink(date, slot)} className="link" aria-label={`Log it: ${slot}`}>Log it</Link>
         </div>
       ))}
     </div>

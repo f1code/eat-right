@@ -55,12 +55,12 @@ function DayView({ date }: { date: string }) {
       {!future && (
         <section className="section">
           <h2>Meals</h2>
-          <DayList date={date} today={today} entries={week.entries.filter((e) => e.date === date)} />
+          <DayList date={date} entries={week.entries.filter((e) => e.date === date)} />
         </section>
       )}
       {canHold && <section className="section"><h2>Held for a plan</h2><DayHold date={date} week={week} /></section>}
       {future && <p className="section small">You can log meals here once the day comes.</p>}
-      {!future && <div className="form-foot"><Link to={logLink(date, today)} className="btn primary">Log a meal</Link></div>}
+      {!future && <div className="form-foot"><Link to={logLink(date)} className="btn primary">Log a meal</Link></div>}
     </div>
   );
 }

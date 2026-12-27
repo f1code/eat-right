@@ -24,17 +24,38 @@ function DayRow({ date, week }: { date: string; week: WeekView }) {
   );
 }
 
+function WeekBody({ week, isCurrent }: { week: WeekView; isCurrent: boolean }) {
+  const canHold = weekDays(week.weekStart).some((d) => validHoldValues(week, d).length > 0);
+  return (
+    <>
+      <section className="card week-card">
+        <div className="week-sum">
+          <span>{week.spent} of {week.budget} points spent</span>
+          <span className="small">{week.free < 0 ? `${-week.free} over` : `${week.free} free, ${week.held} held`}</span>
+        </div>
+        <PipBar week={week} />
+      </section>
+      <section className="list week-list">
+        {weekDays(week.weekStart).map((date) => <DayRow key={date} date={date} week={week} />)}
+      </section>
+      <div className="week-foot">
+        {isCurrent && (canHold
+          ? <Link to="/hold" className="btn secondary">Hold points for a plan</Link>
+          : <><button className="btn secondary" disabled>Hold points for a plan</button><p className="small">No free points to hold this week.</p></>)}
+        <p className="small">Go over? The week still resets on Monday. Nothing carries over.</p>
+      </div>
+    </>
+  );
+}
+
 export function Week() {
   const today = useToday();
   const param = useParams().weekStart;
   const current = weekStartOf(today);
   const weekStart = isISODate(param) && param < current ? weekStartOf(param) : current;
   const week = useWeek(weekStart, today);
-  if (!week) return null;
-
   const isCurrent = weekStart === current;
   const next = addDays(weekStart, 7);
-  const canHold = weekDays(weekStart).some((d) => validHoldValues(week, d).length > 0);
   return (
     <div className="screen">
       <header className="head">
@@ -49,22 +70,7 @@ export function Week() {
             : <Link to={next === current ? '/week' : `/week/${next}`} replace className="icon-btn" aria-label="Next week"><Icon name="next" /></Link>}
         </div>
       </header>
-      <section className="card week-card">
-        <div className="week-sum">
-          <span>{week.spent} of {week.budget} points spent</span>
-          <span className="small">{week.free < 0 ? `${-week.free} over` : `${week.free} free, ${week.held} held`}</span>
-        </div>
-        <PipBar week={week} />
-      </section>
-      <section className="list week-list">
-        {weekDays(weekStart).map((date) => <DayRow key={date} date={date} week={week} />)}
-      </section>
-      <div className="week-foot">
-        {isCurrent && (canHold
-          ? <Link to="/hold" className="btn secondary">Hold points for a plan</Link>
-          : <><button className="btn secondary" disabled>Hold points for a plan</button><p className="small">No free points to hold this week.</p></>)}
-        <p className="small">Go over? The week still resets on Monday. Nothing carries over.</p>
-      </div>
+      {week && <WeekBody week={week} isCurrent={isCurrent} />}
       <TabBar />
     </div>
   );

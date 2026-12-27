@@ -1,5 +1,5 @@
 *, *::before, *::after { box-sizing: border-box }
-html { background: var(--page); -webkit-text-size-adjust: 100% }
+html { scroll-padding-bottom: calc(160px + var(--safe-bottom)); background: var(--page); -webkit-text-size-adjust: 100% }
 body { margin: 0; color: var(--text); font-family: var(--body); font-size: 15px; line-height: 20px }
 h1, h2, h3, p { margin: 0 }
 button, input, textarea { font: inherit; color: inherit }
@@ -83,7 +83,6 @@ a:hover { color: var(--accent-hover) }
 .actions + .tabbar { margin-top: 0 }
 .form-foot { position: sticky; bottom: 0; z-index: 1; margin-top: auto; padding: 14px 20px calc(20px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 10px; background: var(--page) }
 .form-foot p { font-size: 14px; line-height: 20px; text-align: center }
-.form-rest { flex: 1; display: flex; flex-direction: column }
 
 .note { margin: 16px 20px 0; padding: 8px 12px 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--accent-tint); border-radius: 16px; font-size: 14px; line-height: 20px }
 

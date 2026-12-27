@@ -41,8 +41,9 @@ export function FormHead({ title, above, back = 'Cancel' }: { title: string; abo
 /** A button that asks each question in turn, in place, before it acts. */
 export function Confirm({ label, questions, onYes, className = 'link' }:
   { label: string; questions: string[]; onYes: () => void; className?: string }) {
-  const [step, setStep] = useState(0);
-  if (step === 0) return <button type="button" className={className} onClick={() => setStep(1)}>{label}</button>;
+  const [step, setStep] = useState<number>();
+  // 0 means the user said No: focus returns here. Undefined on first render, which must not take focus.
+  if (!step) return <button type="button" className={className} autoFocus={step === 0} onClick={() => setStep(1)}>{label}</button>;
   return (
     <div className="confirm" role="group" aria-label={label}>
       <span>{questions[step - 1]}</span>

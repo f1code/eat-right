@@ -17,7 +17,7 @@ function Pantry({ pantry, vocabulary }: { pantry: PantryItem[]; vocabulary: stri
   const [adding, setAdding] = useState(false);
   const [text, setText] = useState('');
   const input = useRef<HTMLInputElement>(null);
-  const removing = editing && pantry.length > 0;
+  if (editing && !pantry.length) setEditing(false);
 
   const add = async () => {
     const names = parseIngredients(text);
@@ -29,10 +29,10 @@ function Pantry({ pantry, vocabulary }: { pantry: PantryItem[]; vocabulary: stri
     <section className="section kitchen">
       <div className="kitchen-head">
         <h2 className="field-label">In your kitchen</h2>
-        {pantry.length > 0 && <button className="link" aria-pressed={removing} onClick={() => setEditing(!removing)}>{removing ? 'Done' : 'Edit'}</button>}
+        {pantry.length > 0 && <button className="link" aria-pressed={editing} onClick={() => setEditing(!editing)}>{editing ? 'Done' : 'Edit'}</button>}
       </div>
       <div className="chips">
-        {pantry.map(({ name, inStock }) => removing
+        {pantry.map(({ name, inStock }) => editing
           ? <button key={name} className="chip stock" aria-label={`Remove ${name}`} onClick={() => void db.pantry.delete(name)}>{capitalise(name)}<Icon name="close" size={14} /></button>
           : <button key={name} className="chip stock" aria-pressed={inStock} onClick={() => void db.pantry.update(name, { inStock: !inStock })}>{capitalise(name)}</button>)}
         {!adding && <button className="chip add" onClick={() => setAdding(true)}>+ Add</button>}

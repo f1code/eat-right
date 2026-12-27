@@ -144,9 +144,24 @@ describe('Log', () => {
     await tap('button', 'Delete');
     screen.getByText('Delete this meal?');
     await tap('button', 'No');
+    expect(document.activeElement?.textContent).toBe('Delete');
     await tap('button', 'Delete');
     await tap('button', 'Yes');
     await screen.findByText('3 spent');
+  });
+
+  it.each(['/log', '/day/2026-12-20'])('keeps the day when midnight passes with the form open, from %s', async (path) => {
+    await seedDemoData(THU);
+    setClock('2026-12-20', '23:58');
+    open(path);
+    if (path !== '/log') await tap('link', 'Log it: dinner');
+    await tap('button', /^Big one/);
+    setClock('2026-12-21', '00:02');
+    act(() => void document.dispatchEvent(new Event('visibilitychange')));
+    await screen.findByText('Sunday 20 Dec');
+    await screen.findByText('Leaves you 5 of 12 points for that week');
+    await tap('button', 'Save');
+    await waitFor(async () => expect(await db.entries.where({ date: '2026-12-20' }).toArray()).toMatchObject([{ slot: 'dinner', level: 3 }]));
   });
 
   it('never logs on a future day', async () => {
@@ -219,6 +234,20 @@ describe('Week, Day and holds', () => {
     expect(await db.holds.count()).toBe(1);
   });
 
+  it('keeps the draft when the day changes, unless that day has a hold', async () => {
+    await seedDemoData(THU);
+    open('/hold');
+    await tap('button', '6');
+    await user.type(screen.getByLabelText('What for? Optional'), 'Party');
+    await tap('button', 'Friday');
+    const label = () => screen.getByLabelText<HTMLInputElement>('What for? Optional').value;
+    expect(label()).toBe('Party');
+    screen.getByRole('button', { name: '5', pressed: true });
+    await tap('button', 'Saturday');
+    expect(label()).toBe('Dinner out');
+    screen.getByRole('button', { name: '3', pressed: true });
+  });
+
   it('disables holding when no points are free', async () => {
     for (const level of [3, 3, 3, 3] as const) await meal(THU, level);
     open('/week');
@@ -251,7 +280,9 @@ describe('Cook and recipes', () => {
     await screen.findByRole('button', { name: 'Dragon fruit', pressed: false });
     await tap('button', 'Edit');
     await tap('button', 'Remove dragon fruit');
-    await waitFor(async () => expect(await db.pantry.count()).toBe(0));
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Done' })).toBeNull());
+    await user.type(screen.getByRole('combobox'), 'rice{Enter}');
+    await screen.findByRole('button', { name: 'Rice', pressed: true });
   });
 
   it('adds, edits, logs and deletes an own recipe', async () => {
@@ -290,6 +321,8 @@ describe('AI handoff', () => {
   const asks = [
     ['/log', /Ask my AI/, 'The meal: Dinner. ', 'Copied. Paste it into your AI app and add a photo.'],
     ['/cook', /Ask my AI/, 'In my kitchen: eggs, spinach, rice, chicken, tomatoes, feta.', 'Copied with your kitchen list and points left. Paste it into your AI app.'],
+    ['/cook?show=worth-it', /Ask my AI/, "I have 5 points left this week and I'd like something more fun, costing at most 3.", 'Copied with your kitchen list and points left. Paste it into your AI app.'],
+    ['/log?name=Pizza%20night&slot=lunch', /Ask my AI/, 'The meal: Lunch, "Pizza night". ', 'Copied. Paste it into your AI app and add a photo.'],
     ['/recipe/demo-omelette', /Ask my AI/, 'How do I make Spinach and feta omelette?', 'Copied. Paste it into your AI app.'],
   ] as const;
 

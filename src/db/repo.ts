@@ -38,10 +38,12 @@ export async function getWeek(weekStart: string) {
   return { weekStart, entries, holds, budget: week?.budget ?? fallback };
 }
 
+export const requestPersistence = () => void navigator.storage?.persist?.().catch(() => {});
+
 export async function addEntry(entry: Omit<Entry, 'id' | 'createdAt'>): Promise<string> {
   const id = newId();
   await db.entries.add({ ...entry, id, createdAt: Date.now() });
-  if ((await db.entries.count()) === 1) void navigator.storage?.persist?.().catch(() => {});
+  if ((await db.entries.count()) === 1) requestPersistence();
   return id;
 }
 

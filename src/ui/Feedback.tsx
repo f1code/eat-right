@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { getSettings } from '../db/repo';
 import { useSettings } from './hooks';
 
 interface Toast { text: string; undo?: () => void }
@@ -48,7 +49,9 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
     timer.current = setTimeout(() => setCurrent(null), TOAST_MS);
   };
   const handoff: Feedback['handoff'] = async (prompt, copiedText) => {
-    if (settings?.handoffMethod !== 'copy' && 'share' in navigator) {
+    // Log can be tapped before the live query has delivered the settings.
+    const { handoffMethod } = settings ?? (await getSettings());
+    if (handoffMethod !== 'copy' && 'share' in navigator) {
       try {
         await navigator.share({ text: prompt });
         return;
