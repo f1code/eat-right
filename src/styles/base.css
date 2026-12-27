@@ -14,7 +14,7 @@ a:hover { color: var(--accent-hover) }
 
 .screen { max-width: 480px; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; padding-top: var(--safe-top) }
 
-.tabbar { position: sticky; bottom: 0; margin-top: auto; flex-shrink: 0; z-index: 2; height: var(--tabbar); padding-bottom: var(--safe-bottom); display: flex; background: var(--surface); border-top: 1px solid var(--divider) }
+.tabbar { position: sticky; bottom: 0; margin-top: auto; flex-shrink: 0; z-index: 2; box-sizing: content-box; height: 64px; padding-bottom: var(--safe-bottom); display: flex; background: var(--surface); border-top: 1px solid var(--divider) }
 .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500; line-height: normal; color: var(--text-2); text-decoration: none }
 .tabbar a[aria-current] { font-weight: 600; color: var(--accent) }
 
@@ -65,7 +65,7 @@ a:hover { color: var(--accent-hover) }
 .summary { font-size: 14px; line-height: 20px }
 
 .list { background: var(--surface); border-radius: 16px; padding: 0 16px; display: flex; flex-direction: column }
-.row { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none }
+.row { box-sizing: content-box; display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none }
 .row:hover { color: var(--text) }
 .row:not(:last-child) { border-bottom: 1px solid var(--divider) }
 .row.meal { min-height: 52px; justify-content: space-between }

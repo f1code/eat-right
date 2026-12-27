@@ -15,5 +15,5 @@
   --body: Inter, system-ui, sans-serif;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --tabbar: calc(64px + var(--safe-bottom));
+  --tabbar: calc(65px + var(--safe-bottom));
 }

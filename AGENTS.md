@@ -1,10 +1,10 @@
 # eat-right
 
-A phone-first, local-only PWA for logging meals against a weekly points budget. Nothing is built yet.
+A phone-first, local-only PWA for logging meals against a weekly points budget. The MVP is built; `docs/report.md` says what was verified.
 
 ## Start here
 
-Read `docs/specs/mvp-handoff.md` in full before doing anything. It is the complete spec for the MVP, written for an agent working with nobody available to answer questions. `docs/specs/design-reference.html` shows the four main screens.
+Read `docs/specs/mvp-handoff.md` in full before doing anything. It is the complete spec for the MVP. `docs/specs/design-reference.html` shows the four main screens.
 
 ## Rules that always apply
 

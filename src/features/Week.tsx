@@ -17,7 +17,7 @@ function DayRow({ date, week }: { date: string; week: WeekView }) {
   return (
     <Link to={`/day/${date}`} className="row day">
       <span className={date === today ? 'weekday now' : 'weekday'}>{weekdayName(date).slice(0, 3)}</span>
-      <span className={note.quiet ? 'day-note quiet' : 'day-note'}>{note.text}{date === today && <span className="quiet"> · today</span>}</span>
+      <span className={note.quiet ? 'day-note quiet' : 'day-note'}>{note.text}{date === today && <> <span className="quiet">· today</span></>}</span>
       {points > 0 ? <PointsPill points={points} /> : entries.length > 0 && <span className="zero">0</span>}
       {remaining > 0 && <span className="held-badge">{remaining} held</span>}
     </Link>
