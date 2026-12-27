@@ -1,8 +1,9 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { Entry, Hold, PantryItem, Recipe, WeekRecord } from '../domain/types';
+import type { Entry, Hold, PantryItem, Recipe, WeekRecord, WeekStartDay } from '../domain/types';
 
 export interface Settings {
   budget: number;
+  weekStartDay: WeekStartDay;
   handoffMethod: 'share' | 'copy';
   lastExportAt: number;
   introDismissed: boolean;

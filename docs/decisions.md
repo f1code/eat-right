@@ -22,3 +22,6 @@ Choices made during the build that `docs/specs/mvp-handoff.md` doesn't cover. On
 - Browser tests use the installed Chrome, which avoids a browser download.
 - Icon: the owner chose a bowl with three points above it, one orange (`#E08A4A`, used only in the icon) for a planned treat.
 - Displayed name is "Eat Right" (owner's choice; the spec says "eat-right"). The database name, backup marker and backup filename stay `eat-right` so existing data and backups keep working.
+- Week starts on Monday or Sunday, chosen in Settings (owner's choice; the spec fixes Monday and excludes the setting). Default Monday. The phone's language is a poor guide to the week start, so the app doesn't guess.
+- Changing the week start moves each past week's budget to the week sharing six days with it. The current week takes the default budget. A hold that lands in the next week returns when that week starts.
+- Dates follow the phone's language for order only ("27 Dec" or "Dec 27"); names stay English (owner's choice; the spec fixes day first).

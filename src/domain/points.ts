@@ -44,13 +44,13 @@ export function pips({ budget, spent, free }: WeekPoints): ('spent' | 'free' | '
     free < 0 || i < spent ? 'spent' : i < spent + free ? 'free' : 'held');
 }
 
-export function summarySentence(free: number): string {
+export function summarySentence(free: number, resetDay: string): string {
   if (free >= 6) return 'Plenty of room this week.';
   if (free >= 3) return 'Room for a treat and a little extra.';
   if (free === 2) return 'Room for one treat.';
   if (free === 1) return 'Room for a little extra.';
   if (free === 0) return 'All points used or held. On-plan meals from here.';
-  return `Over by ${-free}. The week resets on Monday, and nothing carries over.`;
+  return `Over by ${-free}. The week resets on ${resetDay}, and nothing carries over.`;
 }
 
 export const pointsWord = (n: number) => (n === 1 ? 'point' : 'points');

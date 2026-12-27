@@ -1,4 +1,6 @@
-const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+import type { WeekStartDay } from './types';
+
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -20,9 +22,11 @@ export const addDays = (iso: string, n: number) => {
   return toISODate(d);
 };
 
-const weekdayIndex = (iso: string) => (parse(iso).getDay() + 6) % 7;
-
-export const weekStartOf = (iso: string) => addDays(iso, -weekdayIndex(iso));
+export const weekStartOf = (iso: string, startDay: WeekStartDay) => addDays(iso, -((parse(iso).getDay() + 7 - startDay) % 7));
 export const weekDays = (weekStart: string) => WEEKDAYS.map((_, i) => addDays(weekStart, i));
-export const weekdayName = (iso: string) => WEEKDAYS[weekdayIndex(iso)]!;
-export const dayMonth = (iso: string) => `${parse(iso).getDate()} ${MONTHS[parse(iso).getMonth()]}`;
+export const weekdayName = (iso: string) => WEEKDAYS[parse(iso).getDay()]!;
+export const dayMonth = (iso: string, monthFirst: boolean) => {
+  const day = parse(iso).getDate();
+  const month = MONTHS[parse(iso).getMonth()]!;
+  return monthFirst ? `${month} ${day}` : `${day} ${month}`;
+};

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { saveHold } from '../db/repo';
-import { weekDays, weekdayName, weekStartOf } from '../domain/dates';
+import { weekDays, weekdayName } from '../domain/dates';
 import { MAX_HOLD, validHoldValues } from '../domain/points';
 import { useGoBack, useToday, useWeek } from '../ui/hooks';
 import { FormHead } from '../ui/parts';
@@ -16,7 +16,7 @@ export function HoldForm() {
   const saving = useRef(false);
   if (!week) return null;
 
-  const days = weekDays(weekStartOf(today)).filter((d) => d >= today);
+  const days = weekDays(week.weekStart).filter((d) => d >= today);
   const date = days.find((d) => d === pickedDay) ?? days.find((d) => validHoldValues(week, d).length) ?? today;
   const holdOn = (d: string) => week.holds.find((h) => h.date === d);
   const valid = validHoldValues(week, date);

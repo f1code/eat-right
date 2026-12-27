@@ -7,6 +7,6 @@ export default defineConfig({
   fullyParallel: true,
   workers: 4,
   forbidOnly: true,
-  use: { baseURL: url, channel: 'chrome', viewport: { width: 390, height: 844 }, hasTouch: true, timezoneId: 'Europe/Paris' },
+  use: { baseURL: url, channel: 'chrome', viewport: { width: 390, height: 844 }, hasTouch: true, locale: 'en-GB', timezoneId: 'Europe/Paris' },
   webServer: { command: 'npx vite preview --port 4317 --strictPort', url },
 });

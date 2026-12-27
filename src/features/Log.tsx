@@ -3,12 +3,13 @@ import { useRef, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router';
 import { db } from '../db/db';
 import { addEntry } from '../db/repo';
-import { dayMonth, isISODate, weekdayName, weekStartOf } from '../domain/dates';
+import { addDays, isISODate } from '../domain/dates';
 import { defaultSlot, recentMeals } from '../domain/meals';
 import { weekPoints } from '../domain/points';
 import { ratePrompt } from '../domain/prompts';
 import { capitalise, LEVELS, NAME_MAX, SLOTS, type Entry } from '../domain/types';
 import { useFeedback } from '../ui/Feedback';
+import { dateWithWeekday } from '../ui/format';
 import { useGoBack, useToday, useWeek } from '../ui/hooks';
 import { Icon } from '../ui/Icon';
 import { Confirm, FormHead, LevelPicker, Missing } from '../ui/parts';
@@ -62,13 +63,13 @@ function LogForm({ id, initial, today }: { id?: string; initial: Omit<Entry, 'id
   let outcome = '\u00a0';
   if (week) {
     const { free, budget } = weekPoints({ ...week, entries: [...week.entries.filter((e) => e.id !== id), { date, level }] });
-    const which = weekStartOf(date) < weekStartOf(today) ? 'that week' : 'the week';
+    const which = addDays(week.weekStart, 6) < today ? 'that week' : 'the week';
     outcome = free < 0 ? `Puts you ${-free} over for ${which}` : `Leaves you ${free} of ${budget} points for ${which}`;
   }
 
   return (
     <form className="screen log" onSubmit={(e) => { e.preventDefault(); void save(); }}>
-      <FormHead title={id ? 'Edit meal' : 'Log a meal'} above={date === today ? undefined : `${weekdayName(date)} ${dayMonth(date)}`} />
+      <FormHead title={id ? 'Edit meal' : 'Log a meal'} above={date === today ? undefined : dateWithWeekday(date)} />
       <section className="section log-slots">
         <h2 className="field-label">Which meal?</h2>
         <div className="slots">

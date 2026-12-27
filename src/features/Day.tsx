@@ -1,10 +1,11 @@
 import { Link, Navigate, useParams } from 'react-router';
 import { db } from '../db/db';
 import { saveHold } from '../db/repo';
-import { dayMonth, isISODate, weekdayName, weekStartOf } from '../domain/dates';
+import { isISODate, weekdayName } from '../domain/dates';
 import { holdRemaining, pointsWord, validHoldValues } from '../domain/points';
 import { holdLabel } from '../domain/week';
 import { useFeedback } from '../ui/Feedback';
+import { shortDate } from '../ui/format';
 import { useToday, useWeek, type WeekView } from '../ui/hooks';
 import { FormHead } from '../ui/parts';
 import { DayList, logLink } from './DayList';
@@ -48,10 +49,10 @@ function DayView({ date }: { date: string }) {
   const week = useWeek(date, today);
   if (!week) return null;
   const future = date > today;
-  const canHold = date >= today && weekStartOf(date) === weekStartOf(today);
+  const canHold = date >= today && week.weekStart <= today;
   return (
     <div className="screen">
-      <FormHead title={weekdayName(date)} above={dayMonth(date) + (date === today ? ' · today' : '')} back="Back" />
+      <FormHead title={weekdayName(date)} above={shortDate(date) + (date === today ? ' · today' : '')} back="Back" />
       {!future && (
         <section className="section">
           <h2>Meals</h2>

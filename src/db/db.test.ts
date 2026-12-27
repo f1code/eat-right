@@ -3,7 +3,7 @@ import { weekPoints } from '../domain/points';
 import { createBackup, eraseAll, parseBackup, restoreBackup } from './backup';
 import { db } from './db';
 import { seedDemoData } from './demo';
-import { addEntry, addToPantry, changeBudget, ensureWeek, getSettings, getWeek, saveHold } from './repo';
+import { addEntry, addToPantry, changeBudget, changeWeekStart, ensureWeek, getSettings, getWeek, saveHold } from './repo';
 
 const THU = '2026-12-17';
 const MON = '2026-12-14';
@@ -53,6 +53,44 @@ it('changes the budget for the current week and default, not for past weeks', as
   expect((await getSettings()).budget).toBe(30);
   await changeBudget(-99, THU);
   expect((await getSettings()).budget).toBe(1);
+});
+
+describe('changing the week start', () => {
+  const weeks = async () => (await db.weeks.toArray()).map((w) => [w.weekStart, w.budget]);
+
+  it('keeps past budgets with their weeks, there and back', async () => {
+    await ensureWeek('2026-12-10');
+    await ensureWeek(THU);
+    await changeBudget(3, THU);
+    await changeWeekStart(0, THU);
+    expect(await weeks()).toEqual([['2026-12-06', 12], ['2026-12-13', 15]]);
+    await changeWeekStart(0, THU);
+    expect(await weeks()).toEqual([['2026-12-06', 12], ['2026-12-13', 15]]);
+    await changeWeekStart(1, THU);
+    expect(await weeks()).toEqual([['2026-12-07', 12], [MON, 15]]);
+  });
+
+  it('leaves no stored budget for a future week when changed on a Sunday', async () => {
+    const SUN = '2026-12-20';
+    await ensureWeek(SUN);
+    await changeWeekStart(0, SUN);
+    expect(await weeks()).toEqual([['2026-12-13', 12], [SUN, 12]]);
+    await changeWeekStart(1, SUN);
+    expect(await weeks()).toEqual([[MON, 12]]);
+    await changeBudget(2, SUN);
+    await ensureWeek('2026-12-21');
+    expect(await weeks()).toEqual([[MON, 14], ['2026-12-21', 14]]);
+  });
+
+  it('survives a backup and restore, and refuses other days', async () => {
+    await changeWeekStart(0, THU);
+    const backup = await createBackup(new Date());
+    await eraseAll();
+    await restoreBackup(parseBackup(JSON.stringify(backup))!);
+    expect((await getSettings()).weekStartDay).toBe(0);
+    backup.data.settings = [{ key: 'weekStartDay', value: 3 }];
+    expect(parseBackup(JSON.stringify(backup))).toBeNull();
+  });
 });
 
 it('puts a known ingredient back in stock without moving it', async () => {

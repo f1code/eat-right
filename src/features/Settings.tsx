@@ -1,10 +1,11 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
 import { createBackup, eraseAll, parseBackup, restoreBackup, type Backup } from '../db/backup';
 import { seedDemoData } from '../db/demo';
-import { changeBudget, ensureWeek, setSetting } from '../db/repo';
-import { addDays, dayMonth, toISODate, weekStartOf } from '../domain/dates';
+import { changeBudget, changeWeekStart, DEFAULT_WEEK_START, ensureWeek, setSetting } from '../db/repo';
+import { addDays, toISODate, weekStartOf } from '../domain/dates';
 import { DEFAULT_BUDGET, MAX_BUDGET, MIN_BUDGET } from '../domain/points';
 import { useFeedback } from '../ui/Feedback';
+import { dateWithYear } from '../ui/format';
 import { useSettings, useToday } from '../ui/hooks';
 import { Confirm, FormHead } from '../ui/parts';
 
@@ -52,7 +53,7 @@ function YourData({ today }: { today: string }) {
     toast('All data erased');
   };
   const exported = pending && new Date(pending.exportedAt);
-  const from = exported && !Number.isNaN(exported.getTime()) ? ` with the backup from ${dayMonth(toISODate(exported))} ${exported.getFullYear()}` : '';
+  const from = exported && !Number.isNaN(exported.getTime()) ? ` with the backup from ${dateWithYear(toISODate(exported))}` : '';
   return (
     <section className="section">
       <h2>Your data</h2>
@@ -79,6 +80,7 @@ export function Settings() {
   if (!settings) return null;
 
   const budget = settings.budget ?? DEFAULT_BUDGET;
+  const startDay = settings.weekStartDay ?? DEFAULT_WEEK_START;
   const canShare = 'share' in navigator;
   const method = canShare ? settings.handoffMethod ?? 'share' : 'copy';
   return (
@@ -92,6 +94,14 @@ export function Settings() {
           <button className="icon-btn" aria-label="One point more" disabled={budget >= MAX_BUDGET} onClick={() => void changeBudget(1, today)}>+</button>
         </div>
         <p className="small">Applies from this week on. Earlier weeks keep the points they had.</p>
+      </section>
+      <section className="section">
+        <h2>Week starts on</h2>
+        <div className="switch">
+          <button aria-pressed={startDay === 1} onClick={() => void changeWeekStart(1, today)}>Monday</button>
+          <button aria-pressed={startDay === 0} onClick={() => void changeWeekStart(0, today)}>Sunday</button>
+        </div>
+        <p className="small">Past weeks regroup to match, so their totals may change. Your meals stay as they are.</p>
       </section>
       <section className="section">
         <h2>AI handoff</h2>
@@ -110,7 +120,7 @@ export function Settings() {
         <p>Version {__APP_VERSION__}</p>
         {import.meta.env.DEV && (
           <button className="link" onClick={() => {
-            const thursday = addDays(weekStartOf(today), 3);
+            const thursday = addDays(weekStartOf(today, DEFAULT_WEEK_START), 3);
             void seedDemoData(thursday <= today ? thursday : addDays(thursday, -7)).then(() => ensureWeek(today));
           }}>Load demo data</button>
         )}

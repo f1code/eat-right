@@ -60,18 +60,24 @@ it.each([
   [2, 'Room for one treat.'], [1, 'Room for a little extra.'],
   [0, 'All points used or held. On-plan meals from here.'],
   [-2, 'Over by 2. The week resets on Monday, and nothing carries over.'],
-])('summary for F = %i', (free, sentence) => expect(summarySentence(free)).toBe(sentence));
+])('summary for F = %i', (free, sentence) => expect(summarySentence(free, 'Monday')).toBe(sentence));
 
 describe('weeks', () => {
   afterEach(() => vi.unstubAllEnvs());
 
   it('runs Monday to Sunday', () => {
-    expect(weekStartOf(SUN)).toBe(MON);
-    expect(weekStartOf(MON)).toBe(MON);
-    expect(weekStartOf(addDays(SUN, 1))).toBe('2026-12-21');
-    expect(weekStartOf('2027-01-01')).toBe('2026-12-28');
+    expect(weekStartOf(SUN, 1)).toBe(MON);
+    expect(weekStartOf(MON, 1)).toBe(MON);
+    expect(weekStartOf(addDays(SUN, 1), 1)).toBe('2026-12-21');
+    expect(weekStartOf('2027-01-01', 1)).toBe('2026-12-28');
     expect(weekdayName(SUN)).toBe('Sunday');
-    expect(dayMonth(MON)).toBe('14 Dec');
+    expect(dayMonth(MON, false)).toBe('14 Dec');
+    expect(dayMonth(MON, true)).toBe('Dec 14');
+  });
+
+  it('can run Sunday to Saturday', () => {
+    expect([addDays(MON, -1), MON, SAT, SUN].map((d) => weekStartOf(d, 0))).toEqual(['2026-12-13', '2026-12-13', '2026-12-13', SUN]);
+    expect(summarySentence(-1, weekdayName(SUN))).toBe('Over by 1. The week resets on Sunday, and nothing carries over.');
   });
 
   it('uses the local date late at night and just after midnight', () => {
@@ -89,8 +95,8 @@ describe('weeks', () => {
     const days = weekDays(monday);
     expect(new Set(days).size).toBe(7);
     expect(days[6]).toBe(changeDay);
-    expect(days.map(weekStartOf)).toEqual(Array(7).fill(monday));
-    expect(weekStartOf(addDays(changeDay, 1))).toBe(addDays(monday, 7));
+    expect(days.map((d) => weekStartOf(d, 1))).toEqual(Array(7).fill(monday));
+    expect(weekStartOf(addDays(changeDay, 1), 1)).toBe(addDays(monday, 7));
     expect(addDays(addDays(monday, 7), -7)).toBe(monday);
   });
 

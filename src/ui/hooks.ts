@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { starterRecipes } from '../data/starterRecipes';
 import { db } from '../db/db';
 import { getSettings, getWeek } from '../db/repo';
-import { toISODate, weekStartOf } from '../domain/dates';
+import { toISODate, weekDays } from '../domain/dates';
 import { weekPoints } from '../domain/points';
 
 function onClockCheck(check: () => void) {
@@ -21,10 +21,9 @@ export const useToday = () => useSyncExternalStore(onClockCheck, () => toISODate
 
 /** Undefined until loaded. */
 export function useWeek(date: string, today: string) {
-  const weekStart = weekStartOf(date);
-  const week = useLiveQuery(() => getWeek(weekStart), [weekStart]);
-  // The live query still holds the previous week's rows right after `weekStart` changes.
-  return week?.weekStart === weekStart ? { ...week, today, ...weekPoints({ ...week, today }) } : undefined;
+  const week = useLiveQuery(() => getWeek(date), [date]);
+  // The live query still holds the previous week's rows right after `date` moves to another week.
+  return week && weekDays(week.weekStart).includes(date) ? { ...week, today, ...weekPoints({ ...week, today }) } : undefined;
 }
 export type WeekView = NonNullable<ReturnType<typeof useWeek>>;
 

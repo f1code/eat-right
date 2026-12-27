@@ -14,6 +14,7 @@ const int = (v: unknown, min: number, max: number) => Number.isInteger(v) && (v 
 
 const settingChecks: Record<string, (v: unknown) => boolean> = {
   budget: (v) => int(v, MIN_BUDGET, MAX_BUDGET),
+  weekStartDay: (v) => v === 0 || v === 1,
   handoffMethod: (v) => v === 'share' || v === 'copy',
   lastExportAt: time,
   backupNoteDismissedAt: time,

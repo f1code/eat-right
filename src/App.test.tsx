@@ -22,6 +22,7 @@ beforeEach(async () => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   setClock(THU);
+  vi.spyOn(navigator, 'language', 'get').mockReturnValue('en-GB');
   await eraseAll();
 });
 afterEach(() => {
@@ -387,6 +388,34 @@ describe('Settings', () => {
     await waitFor(() => expect(screen.getByLabelText('Weekly points').textContent).toBe('13'));
     expect(await db.weeks.get('2026-12-14')).toEqual({ weekStart: '2026-12-14', budget: 13 });
   });
+
+  it('starts the week on Sunday when chosen', async () => {
+    await seedDemoData(THU);
+    await meal('2026-12-13', 3, 'Roast');
+    const { unmount } = open('/settings');
+    await screen.findByRole('button', { name: 'Monday', pressed: true });
+    await tap('button', 'Sunday');
+    await screen.findByRole('button', { name: 'Sunday', pressed: true });
+    unmount();
+    open('/week');
+    await screen.findByText('7 of 12 points spent');
+    screen.getByText('Resets Sunday');
+    screen.getByText('Go over? The week still resets on Sunday. Nothing carries over.');
+    expect([...document.querySelectorAll('.weekday')].map((d) => d.textContent)).toEqual(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
+    await tap('link', 'Previous week');
+    await screen.findByRole('heading', { name: 'Week of 6 Dec' });
+    await tap('link', 'Next week');
+    await tap('link', 'Hold points for a plan');
+    await screen.findByRole('button', { name: 'Saturday' });
+    expect(screen.queryByRole('button', { name: 'Sunday' })).toBeNull();
+  });
+
+  it.each([['en-US', 'Wednesday, Dec 16'], ['ja-JP', 'Wednesday, Dec 16'], ['en-GB', 'Wednesday 16 Dec'], ['fr-FR', 'Wednesday 16 Dec']])(
+    'writes dates in the order %s uses', async (language, text) => {
+      vi.spyOn(navigator, 'language', 'get').mockReturnValue(language);
+      open('/log?date=2026-12-16');
+      await screen.findByText(text);
+    });
 
   it('exports, erases in two steps, and imports the same data', async () => {
     await seedDemoData(THU);

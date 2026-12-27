@@ -3,6 +3,9 @@ export type Slot = 'breakfast' | 'lunch' | 'dinner' | 'snack';
 
 export interface Entry { id: string; date: string; slot: Slot; level: Level; name: string; createdAt: number }
 export interface Hold { id: string; date: string; points: number; label: string }
+/** As in `Date.getDay()`: 0 is Sunday, 1 is Monday. */
+export type WeekStartDay = 0 | 1;
+
 export interface WeekRecord { weekStart: string; budget: number }
 export interface PantryItem { name: string; inStock: boolean; addedAt: number }
 export interface Recipe { id: string; name: string; ingredients: string[]; level: Level; note: string; source: 'starter' | 'mine' }

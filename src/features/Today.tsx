@@ -31,7 +31,7 @@ function PointsCard({ week }: { week: WeekView }) {
         {!over && <span><i className="pip free" />{free} free</span>}
         {held > 0 && <span><i className="pip held" />{held} held{active.length === 1 && ` for ${weekdayName(active[0]!.date)}`}</span>}
       </div>
-      <p className="summary">{summarySentence(free)}</p>
+      <p className="summary">{summarySentence(free, weekdayName(week.weekStart))}</p>
     </section>
   );
 }
