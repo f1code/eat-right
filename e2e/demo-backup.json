@@ -1,0 +1,159 @@
+{
+  "app": "eat-right",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-17T17:00:00.000Z",
+  "data": {
+    "entries": [
+      {
+        "id": "demo-0",
+        "date": "2026-12-14",
+        "slot": "breakfast",
+        "level": 0,
+        "name": "Porridge",
+        "createdAt": 0
+      },
+      {
+        "id": "demo-1",
+        "date": "2026-12-14",
+        "slot": "lunch",
+        "level": 0,
+        "name": "Lentil soup",
+        "createdAt": 1
+      },
+      {
+        "id": "demo-2",
+        "date": "2026-12-14",
+        "slot": "dinner",
+        "level": 0,
+        "name": "Pasta pesto",
+        "createdAt": 2
+      },
+      {
+        "id": "demo-3",
+        "date": "2026-12-15",
+        "slot": "lunch",
+        "level": 0,
+        "name": "Chicken wrap",
+        "createdAt": 3
+      },
+      {
+        "id": "demo-4",
+        "date": "2026-12-15",
+        "slot": "dinner",
+        "level": 2,
+        "name": "Pizza",
+        "createdAt": 4
+      },
+      {
+        "id": "demo-5",
+        "date": "2026-12-16",
+        "slot": "lunch",
+        "level": 0,
+        "name": "Greek salad",
+        "createdAt": 5
+      },
+      {
+        "id": "demo-6",
+        "date": "2026-12-16",
+        "slot": "dinner",
+        "level": 1,
+        "name": "Dessert",
+        "createdAt": 6
+      },
+      {
+        "id": "demo-7",
+        "date": "2026-12-17",
+        "slot": "breakfast",
+        "level": 0,
+        "name": "Yoghurt and fruit",
+        "createdAt": 7
+      },
+      {
+        "id": "demo-8",
+        "date": "2026-12-17",
+        "slot": "lunch",
+        "level": 0,
+        "name": "Chicken wrap",
+        "createdAt": 8
+      },
+      {
+        "id": "demo-9",
+        "date": "2026-12-17",
+        "slot": "snack",
+        "level": 1,
+        "name": "Cookie",
+        "createdAt": 9
+      }
+    ],
+    "holds": [
+      {
+        "id": "demo-hold",
+        "date": "2026-12-19",
+        "points": 3,
+        "label": "Dinner out"
+      }
+    ],
+    "weeks": [
+      {
+        "weekStart": "2026-12-14",
+        "budget": 12
+      }
+    ],
+    "pantry": [
+      {
+        "name": "chicken",
+        "inStock": true,
+        "addedAt": 3
+      },
+      {
+        "name": "eggs",
+        "inStock": true,
+        "addedAt": 0
+      },
+      {
+        "name": "feta",
+        "inStock": true,
+        "addedAt": 5
+      },
+      {
+        "name": "rice",
+        "inStock": true,
+        "addedAt": 2
+      },
+      {
+        "name": "spinach",
+        "inStock": true,
+        "addedAt": 1
+      },
+      {
+        "name": "tomatoes",
+        "inStock": true,
+        "addedAt": 4
+      }
+    ],
+    "recipes": [
+      {
+        "id": "demo-omelette",
+        "name": "Spinach and feta omelette",
+        "ingredients": [
+          "eggs",
+          "spinach",
+          "feta"
+        ],
+        "level": 0,
+        "note": "",
+        "source": "mine"
+      }
+    ],
+    "settings": [
+      {
+        "key": "introDismissed",
+        "value": true
+      },
+      {
+        "key": "lastExportAt",
+        "value": 1797526800000
+      }
+    ]
+  }
+}
