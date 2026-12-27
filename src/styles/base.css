@@ -159,6 +159,15 @@ dialog[open] { display: flex; flex-direction: column; gap: 14px }
 dialog::backdrop { background: rgb(22 33 28 / .4) }
 dialog textarea { width: 100%; padding: 12px; border: 1px solid var(--input-border); border-radius: 12px; font-size: 16px; line-height: 22px; resize: vertical }
 
+/* Phone browsers' own bars leave 660 to 760px: fit Log above its fixed Save button. */
+@media (max-height: 800px) {
+  .log .form-head { padding-top: 12px }
+  .log .level { min-height: 50px; padding-block: 3px }
+  .log .section:not(.log-slots, .log-levels) { padding-top: 12px }
+  .log-levels { position: relative }
+  .log-levels .link { position: absolute; top: 0; right: 20px; align-items: flex-end; padding-bottom: 8px; line-height: 18px }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }
 }

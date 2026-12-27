@@ -67,7 +67,7 @@ function LogForm({ id, initial, today }: { id?: string; initial: Omit<Entry, 'id
   }
 
   return (
-    <form className="screen" onSubmit={(e) => { e.preventDefault(); void save(); }}>
+    <form className="screen log" onSubmit={(e) => { e.preventDefault(); void save(); }}>
       <FormHead title={id ? 'Edit meal' : 'Log a meal'} above={date === today ? undefined : `${weekdayName(date)} ${dayMonth(date)}`} />
       <section className="section log-slots">
         <h2 className="field-label">Which meal?</h2>
@@ -77,7 +77,7 @@ function LogForm({ id, initial, today }: { id?: string; initial: Omit<Entry, 'id
           ))}
         </div>
       </section>
-      <section className="section">
+      <section className="section log-levels">
         <h2 className="field-label">How was it?</h2>
         <LevelPicker value={level} onChange={setLevel} />
         <button type="button" className="link with-icon"
