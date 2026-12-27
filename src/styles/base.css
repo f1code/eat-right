@@ -2,7 +2,10 @@
 html { background: var(--page); -webkit-text-size-adjust: 100% }
 body { margin: 0; color: var(--text); font-family: var(--body); font-size: 15px; line-height: 20px }
 h1, h2, h3, p { margin: 0 }
-button, input { font: inherit; color: inherit }
+button, input, textarea { font: inherit; color: inherit }
+ul { margin: 0; padding: 0; list-style: none }
+h2 { font-size: 16px; line-height: 22px; font-weight: 600 }
+h3 { font-size: 16px; line-height: 22px; font-weight: 600 }
 button { cursor: pointer; padding: 0; border: 0; background: transparent; touch-action: manipulation }
 button:disabled { cursor: default; opacity: .5 }
 a { color: var(--accent) }
@@ -10,15 +13,152 @@ a:hover { color: var(--accent-hover) }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
 
 .screen { max-width: 480px; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; padding-top: var(--safe-top) }
-.screen > .fill { flex: 1 }
 
-.tabbar { position: sticky; bottom: 0; z-index: 2; height: var(--tabbar); padding-bottom: var(--safe-bottom); display: flex; background: var(--surface); border-top: 1px solid var(--divider) }
+.tabbar { position: sticky; bottom: 0; margin-top: auto; flex-shrink: 0; z-index: 2; height: var(--tabbar); padding-bottom: var(--safe-bottom); display: flex; background: var(--surface); border-top: 1px solid var(--divider) }
 .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500; line-height: normal; color: var(--text-2); text-decoration: none }
 .tabbar a[aria-current] { font-weight: 600; color: var(--accent) }
 
 .head { padding: 28px 20px 0; display: flex; justify-content: space-between; align-items: flex-end }
 .head h1, .form-head h1 { font-family: var(--display); font-size: 28px; line-height: 34px; font-weight: 700 }
 .head h1 { margin-top: 2px }
+
+
+.small { font-size: 13px; line-height: 18px; color: var(--text-2) }
+.tiny { font-size: 12px; line-height: 16px; color: var(--text-2) }
+.quiet { color: var(--text-2) }
+.head > :first-child, .form-head > :first-child, .result > :first-child { min-width: 0; overflow-wrap: anywhere }
+
+.form-head { padding: 24px 20px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.section { padding: 18px 20px 0; display: flex; flex-direction: column; gap: 8px }
+.section > .link { align-self: flex-start }
+.section.log-slots { padding-top: 14px }
+.section.today-list { padding-top: 20px; gap: 10px }
+.field-label { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text-2) }
+
+.link { min-height: 44px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap }
+.link:hover { color: var(--accent-hover) }
+.link.with-icon { gap: 8px }
+.link.centre { align-self: center }
+.form-head .link { font-size: 15px }
+.icon-btn { width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center }
+.icon-btn:hover { color: var(--text) }
+
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; font-weight: 600; text-decoration: none; cursor: pointer }
+.btn.primary { height: 52px; font-size: 16px; background: var(--accent); color: var(--surface) }
+.btn.primary:hover:not(:disabled) { background: var(--accent-hover) }
+.btn.outline { height: 52px; padding: 0 18px; font-size: 16px; border: 2px solid var(--accent); color: var(--accent) }
+.btn.secondary { height: 48px; font-size: 15px; border: 2px solid var(--accent); color: var(--accent) }
+
+.card { margin: 16px 20px 0; padding: 20px; background: var(--surface); border-radius: 20px; display: flex; flex-direction: column; gap: 14px }
+.big { display: flex; align-items: center; gap: 14px }
+.big-number { font-family: var(--display); font-size: 64px; line-height: 64px; font-weight: 700; color: var(--accent) }
+.big-number.over { color: var(--text) }
+.big-label { font-size: 17px; line-height: 22px; font-weight: 600 }
+.pips { display: flex }
+.pips .pip { flex: 1; height: 12px; border-radius: 4px }
+.pip.spent { background: var(--border) }
+.pip.free { background: var(--accent) }
+.pip.held { background: var(--accent-tint); border: 2px solid var(--accent) }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px }
+.legend span { display: flex; align-items: center; gap: 6px }
+.legend .pip { width: 10px; height: 10px; border-radius: 3px }
+.summary { font-size: 14px; line-height: 20px }
+
+.list { background: var(--surface); border-radius: 16px; padding: 0 16px; display: flex; flex-direction: column }
+.row { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none }
+.row:hover { color: var(--text) }
+.row:not(:last-child) { border-bottom: 1px solid var(--divider) }
+.row.meal { min-height: 52px; justify-content: space-between }
+.row.day { min-height: 46px; font-size: 14px; line-height: normal }
+.row-text { min-width: 0; display: flex; flex-direction: column }
+.row-name { font-size: 15px; line-height: 20px; font-weight: 500; overflow-wrap: anywhere }
+.row-name.empty { font-weight: 400; color: var(--text-2) }
+.row-actions { display: flex; gap: 8px }
+.row .link { padding: 0 6px }
+.pill { flex: none; padding: 4px 10px; border-radius: 999px; font-size: 13px; line-height: normal; font-weight: 600; color: var(--points); background: var(--points-tint) }
+.on-plan { flex: none; font-size: 13px; line-height: normal; color: var(--text-2) }
+
+.actions { position: sticky; bottom: var(--tabbar); z-index: 1; margin-top: auto; padding: 16px 20px 12px; display: flex; gap: 10px; background: var(--page) }
+.actions .primary { flex: 1 }
+.actions + .tabbar { margin-top: 0 }
+.form-foot { position: sticky; bottom: 0; z-index: 1; margin-top: auto; padding: 14px 20px calc(20px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 10px; background: var(--page) }
+.form-foot p { font-size: 14px; line-height: 20px; text-align: center }
+.form-rest { flex: 1; display: flex; flex-direction: column }
+
+.note { margin: 16px 20px 0; padding: 8px 12px 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--accent-tint); border-radius: 16px; font-size: 14px; line-height: 20px }
+
+.slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px }
+.numbers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px }
+.slot { height: 44px; border-radius: 12px; font-size: 13px; font-weight: 600; border: 2px solid var(--border); background: var(--surface) }
+.level { min-height: 60px; padding: 8px 14px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface); text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.slot[aria-pressed='true'], .level[aria-pressed='true'], .chip.stock[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-tint) }
+.level > span > span { display: block }
+.level-name { font-size: 16px; line-height: 22px; font-weight: 600 }
+.level-points { font-family: var(--display); font-size: 20px; line-height: normal; font-weight: 700; color: var(--text-2) }
+.level-points.cost { color: var(--points) }
+.input { width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--input-border); background: var(--surface); font-size: 16px }
+.input::placeholder { color: var(--text-2) }
+
+.recent { display: flex; flex-wrap: wrap; gap: 6px }
+.chips { display: flex; flex-wrap: wrap; gap: 8px }
+.chip { height: 44px; max-width: 100%; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; line-height: 42px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.chip.stock { display: inline-flex; align-items: center; gap: 6px; border-width: 2px; font-size: 14px }
+.chip.add { border: 2px dashed var(--text-2); background: transparent; font-size: 14px; line-height: 40px }
+
+.arrows { display: flex; gap: 8px }
+.week-card { padding: 16px 20px; gap: 12px }
+.week-sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px; line-height: 22px; font-weight: 600 }
+.week-sum .small { font-weight: 400 }
+.week-list { margin: 16px 20px 0 }
+.weekday { width: 40px; flex: none; font-weight: 600 }
+.weekday.now { color: var(--accent) }
+.day-note { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.day-note.quiet, .zero { color: var(--text-2) }
+.held-badge { flex: none; padding: 2px 10px; border: 2px solid var(--accent); border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-tint) }
+.week-foot { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px }
+.week-foot p { text-align: center }
+
+.section.kitchen { padding-top: 16px }
+.kitchen-head { display: flex; justify-content: space-between; align-items: center }
+/* The 44px target overlaps its surroundings, so the heading keeps its 18px line. */
+.kitchen-head .link { margin: -13px 0 }
+.add-form { display: flex; gap: 8px }
+.add-form .input { flex: 1; min-width: 0 }
+.switch { padding: 4px; background: var(--divider); border-radius: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px }
+.kitchen + .switch { margin: 18px 20px 0 }
+.switch button { height: 44px; border-radius: 10px; font-size: 14px; font-weight: 500 }
+.switch button[aria-pressed='true'] { background: var(--surface); font-weight: 600 }
+.results { padding: 14px 20px 16px; display: flex; flex-direction: column; gap: 8px }
+.result { padding: 12px 16px; background: var(--surface); border-radius: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--text); text-decoration: none }
+.result:hover { color: var(--text) }
+.have, .have-all { font-size: 13px; line-height: 18px }
+.have-all { color: var(--accent); font-weight: 500 }
+.ask { margin-top: 6px }
+.empty-state { padding: 12px 0; font-size: 14px; text-align: center; color: var(--text-2) }
+
+.recipe-note { overflow-wrap: anywhere }
+.own-actions { display: flex; flex-wrap: wrap; gap: 16px }
+.confirm { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px }
+.stepper { display: flex; align-items: center; gap: 16px }
+.stepper .icon-btn { font-size: 20px }
+.stepper output { min-width: 32px; text-align: center; color: var(--text) }
+.file { position: relative }
+.file input { position: absolute; inset: 0; opacity: 0; font-size: 0; cursor: pointer }
+.file:focus-within { outline: 3px solid var(--accent); outline-offset: 2px }
+.settings { padding-bottom: calc(20px + var(--safe-bottom)) }
+.about { padding-top: 24px }
+
+.toasts { position: fixed; inset: auto 0 calc(var(--tabbar) + 12px); z-index: 3; display: flex; justify-content: center; padding: 0 20px; pointer-events: none }
+/* Clear of the buttons that sit at the bottom of Today and the forms. */
+body:has(.actions) .toasts, body:has(.form-foot) .toasts { bottom: calc(var(--tabbar) + 88px) }
+.toast { max-width: 440px; padding: 4px 16px; min-height: 48px; display: flex; align-items: center; gap: 16px; border-radius: 14px; background: var(--text); color: var(--surface); font-size: 14px; pointer-events: auto; animation: rise .2s ease-out }
+.toast button { min-height: 44px; padding: 0 4px; font-weight: 600; text-decoration: underline }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) } }
+
+dialog { width: min(440px, calc(100% - 40px)); padding: 20px; border: 0; border-radius: 20px; background: var(--surface); color: var(--text) }
+dialog[open] { display: flex; flex-direction: column; gap: 14px }
+dialog::backdrop { background: rgb(22 33 28 / .4) }
+dialog textarea { width: 100%; padding: 12px; border: 1px solid var(--input-border); border-radius: 12px; font-size: 16px; line-height: 22px; resize: vertical }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }
