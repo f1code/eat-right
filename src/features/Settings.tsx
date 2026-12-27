@@ -8,7 +8,7 @@ import { useFeedback } from '../ui/Feedback';
 import { useSettings, useToday } from '../ui/hooks';
 import { Confirm, FormHead } from '../ui/parts';
 
-const UNREADABLE = "This file isn't an eat-right backup this version can read.";
+const UNREADABLE = "This file isn't an Eat Right backup this version can read.";
 
 function download(name: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));

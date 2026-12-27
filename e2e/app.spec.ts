@@ -98,7 +98,7 @@ test('every screen: 44px targets, nothing clipped, no figures for food', async (
 test('manifest and icons', async ({ page, request }) => {
   await page.goto('./');
   const manifest = await (await request.get('./manifest.webmanifest')).json();
-  expect(manifest).toMatchObject({ name: 'eat-right', short_name: 'eat-right', display: 'standalone', start_url: './', scope: './', theme_color: '#F3F4EF', background_color: '#F3F4EF' });
+  expect(manifest).toMatchObject({ name: 'Eat Right', short_name: 'Eat Right', display: 'standalone', start_url: './', scope: './', theme_color: '#F3F4EF', background_color: '#F3F4EF' });
   for (const [src, size] of [...manifest.icons.map((i: { src: string; sizes: string }) => [i.src, parseInt(i.sizes)]), ['apple-touch-icon.png', 180]]) {
     expect(await page.evaluate(async (url) => { const i = new Image(); i.src = url; await i.decode(); return [i.width, i.height]; }, src)).toEqual([size, size]);
   }

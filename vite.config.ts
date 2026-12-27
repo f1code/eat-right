@@ -14,8 +14,8 @@ export default defineConfig({
       injectRegister: 'script-defer',
       workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'] },
       manifest: {
-        name: 'eat-right',
-        short_name: 'eat-right',
+        name: 'Eat Right',
+        short_name: 'Eat Right',
         description: 'Log meals against a weekly points budget.',
         lang: 'en',
         display: 'standalone',

@@ -422,7 +422,7 @@ describe('Settings', () => {
     await seedDemoData(THU);
     open('/settings');
     await user.upload(await screen.findByLabelText('Import backup'), fileOf('{"app":"other"}'));
-    await screen.findByText("This file isn't an eat-right backup this version can read.");
+    await screen.findByText("This file isn't an Eat Right backup this version can read.");
     expect(await db.entries.count()).toBe(10);
   });
 

@@ -21,3 +21,4 @@ Choices made during the build that `docs/specs/mvp-handoff.md` doesn't cover. On
 - Ingredient suggestions use a native `<datalist>`.
 - Browser tests use the installed Chrome, which avoids a browser download.
 - Icon: the owner chose a bowl with three points above it, one orange (`#E08A4A`, used only in the icon) for a planned treat.
+- Displayed name is "Eat Right" (owner's choice; the spec says "eat-right"). The database name, backup marker and backup filename stay `eat-right` so existing data and backups keep working.
